@@ -16,22 +16,14 @@ $('sound').onclick=()=>{soundOn=!soundOn;storage.set('sound',soundOn?'1':'0');up
 function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
 function go(to){screen=to;for(const id of ['home','rules','quiz','result','review'])$(id).hidden=id!==to;window.scrollTo(0,0);$('main').focus({preventScroll:true});if(to!=='result')stopDonation();else startDonation()}
 const DONATION_MS=4000;
-const donationCopy=[
- ['kita sama sama berjuang ya 😭','semua fans mulai dari nol, termasuk gue yang lagi berjuang di universe ini wkwk.'],
- ['fans marvel boleh, fans kreatornya juga boleh wkwk','makasih udah main sampai selesai yaa.'],
- ['agen SHIELD, boleh minta bantuan dana operasional?','misi selesai, tapi dana operasional kreatornya masih terbatas wkwk.'],
- ['avengers butuh dana operasional 😭','ngumpulin Avengers aja butuh modal, apalagi bikin website wkwk.'],
- ['timeline aman, ekonomi kreatornya engga 😭','makasih udah bantu mengamankan timeline wkwk.'],
- ['jangan cuma mengawasi, sesekali nyawer juga wkwk 😭','lo udah jadi The Watcher nih. makasih udah main!']
-];
 function stopDonation(){clearInterval(donationTimer);donationTimer=null;donationLast=null}
 function donationEligible(){return screen==='result'&&game&&!offered&&document.visibilityState==='visible'&&document.hasFocus()&&performance.now()>=donationNotBefore&&!donationBusy&&!$('modal').open}
 function donationTick(){
  if(!donationEligible()){donationLast=null;return}
  const now=performance.now();if(donationLast!==null)donationElapsed+=Math.min(250,Math.max(0,now-donationLast));donationLast=now;
  if(donationElapsed<DONATION_MS)return;
- const i=ranks.indexOf(rankFor(game.score)),[title,body]=donationCopy[i];
- modal('SYSTEM WARNING / INSUFFICIENT FUNDS',title,[body,'kalo lo terhibur sama kuis ini, boleh banget nyawer seikhlasnya buat bantu gue bikin karya gratis lainnya.'],[{text:'SAWER SEIKHLASNYA ↗',href:SUPPORT},{text:'LANJUT GRATIS',secondary:true}]);
+ const i=ranks.indexOf(rankFor(game.score));
+ modal('SYSTEM WARNING','INSUFFICIENT FUNDS 😭',['timeline aman, ekonomi kreatornya engga wkwk.','kalo lo terhibur sama kuis ini, boleh banget nyawer seikhlasnya buat bantu gue bikin karya gratis lainnya.'],[{text:'SAWER SEIKHLASNYA ↗',href:SUPPORT},{text:'LANJUT GRATIS',secondary:true}]);
  offered=true;storage.set('offered','1',true);stopDonation();event('support_prompt_view',{rank:ranks[i][0]});
 }
 function startDonation(){if(offered||donationTimer!==null)return;donationLast=null;donationTimer=setInterval(donationTick,100);donationTick()}
