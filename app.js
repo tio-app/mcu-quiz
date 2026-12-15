@@ -15,7 +15,7 @@ function beep(ok=true){if(!soundOn)return;try{audio=audio||new (window.AudioCont
 $('sound').onclick=()=>{soundOn=!soundOn;storage.set('sound',soundOn?'1':'0');updateSound();beep()};
 function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
 function go(to){screen=to;for(const id of ['home','rules','quiz','result','review'])$(id).hidden=id!==to;window.scrollTo(0,0);$('main').focus({preventScroll:true});if(to!=='result')stopDonation();else startDonation()}
-const DONATION_MS=4000;
+const DONATION_MS=3000;
 function stopDonation(){clearInterval(donationTimer);donationTimer=null;donationLast=null}
 function donationEligible(){return screen==='result'&&game&&!offered&&document.visibilityState==='visible'&&document.hasFocus()&&performance.now()>=donationNotBefore&&!donationBusy&&!$('modal').open}
 function donationTick(){
